@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/ns/crew/12345"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "crewId": "12345",
+      "name": "Alex Morgan",
+      "status": "AVAILABLE",
+      "qualification": "ENGINEER"
+    }
+  }
+}

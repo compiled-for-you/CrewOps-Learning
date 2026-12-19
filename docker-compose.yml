@@ -1,0 +1,27 @@
+services:
+  wiremock:
+    image: wiremock/wiremock:3.9.1
+    ports:
+      - "8089:8080"
+    volumes:
+      - ./wiremock/mappings:/home/wiremock/mappings:ro
+
+  crew-backend:
+    build: ./crew-backend
+    environment:
+      SERVER_PORT: 8081
+      DOWNSTREAM_BASE_URL: http://wiremock:8080
+    ports:
+      - "8081:8081"
+    depends_on:
+      - wiremock
+
+  crew-bff:
+    build: ./crew-bff
+    environment:
+      SERVER_PORT: 8080
+      CREW_BACKEND_BASE_URL: http://crew-backend:8081
+    ports:
+      - "8080:8080"
+    depends_on:
+      - crew-backend

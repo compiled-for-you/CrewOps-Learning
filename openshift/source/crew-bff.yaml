@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crew-bff
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: crew-bff
+  template:
+    metadata:
+      labels:
+        app: crew-bff
+    spec:
+      containers:
+        - name: crew-bff
+          image: example.invalid/crew-bff:spring-source
+          ports:
+            - containerPort: 8080
+          env:
+            - name: CREW_BACKEND_BASE_URL
+              value: "http://crew-backend:8081"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: crew-bff
+spec:
+  selector:
+    app: crew-bff
+  ports:
+    - port: 8080
+      targetPort: 8080
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: crew-bff
+spec:
+  to:
+    kind: Service
+    name: crew-bff
