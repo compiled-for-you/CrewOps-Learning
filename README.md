@@ -123,3 +123,6 @@ The services use environment variables for URLs:
 - BFF: `CREW_BACKEND_BASE_URL`
 
 Local defaults are provided in `application.properties`. For Kubernetes, supply these values through ConfigMaps or another approved configuration mechanism. Do not store real credentials in ConfigMaps or Git.
+
+
+Project status: Baseline Spring Boot implementation.
