@@ -126,3 +126,5 @@ Local defaults are provided in `application.properties`. For Kubernetes, supply 
 
 
 Project status: Baseline Spring Boot implementation.
+
+Modernization in progress: Migrating Spring Boot services to Quarkus. Migration is currently in progress.
